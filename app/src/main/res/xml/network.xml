@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Atoll ne parle qu'à Open-Meteo. Par défaut aucune autorité de certification n'est acceptée :
+  une connexion chiffrée vers tout autre site échoue. Seul open-meteo.com (et ses sous-domaines
+  api. et geocoding-api.) retrouve les autorités du système. Le trafic en clair est interdit partout.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors />
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">open-meteo.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

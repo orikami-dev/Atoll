@@ -1,0 +1,18 @@
+.gradle/
+.kotlin/
+.idea/
+*.iml
+build/
+local.properties
+*.log
+
+# Signing: never in the repository.
+signing.properties
+keystore.properties
+*.jks
+*.keystore
+
+*.apk
+
+# Preview images, made again by :app:recordPaparazziDebug.
+app/src/test/snapshots/
