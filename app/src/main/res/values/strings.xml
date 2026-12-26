@@ -77,7 +77,7 @@
     <string name="wx_thunder">Thunderstorm</string>
     <string name="wx_thunder_hail">Thunderstorm with hail</string>
     <string name="opt_weather_center">Weather position: centre</string>
-    <string name="opt_weather_clock">Weather position: by the clock</string>
+    <string name="opt_weather_clock">Weather position: in the clock</string>
     <string name="mp_play">Play</string>
     <string name="mp_pause">Pause</string>
     <string name="mp_next">Next song</string>

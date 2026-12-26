@@ -2,6 +2,13 @@
 
 Studio: ORIKAMI.
 
+## 1.6
+
+- The weather is now part of the clock: temperature and sky next to the time and date, OK opens the details
+- Easier to read from the sofa: larger text on buttons and menus, no more small print in the weather details
+- Clearer titles, the same as in Breeze
+- More room at the top, for TVs that crop the edges of the picture
+
 ## 1.5.2
 
 - First public version

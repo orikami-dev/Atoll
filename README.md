@@ -34,7 +34,7 @@ Atoll replaces the home screen of your TV with a single calm page: your favorite
 |---|---|
 | ⭐ **Favorites** | Your apps first, in your order. Hold OK on an app to make it a favorite, move it or hide it. |
 | 🔌 **Sources** | Television and HDMI inputs, with the names you gave them in your TV's settings. Unplugged ones are dimmed. |
-| ☀️ **Weather** | Temperature and sky at the top of the screen; press OK for wind, humidity and the next three days. Find your city by name or postal code. |
+| ☀️ **Weather** | Temperature and sky right in the clock, or in the middle of the top bar; press OK for wind, humidity and the next three days. Find your city by name or postal code. |
 | 🎵 **Mini player** | When [Breeze](https://github.com/orikami-dev/breeze) is playing: cover, progress, previous, pause and next. |
 | ▶️ **Resume** | The last video left in Cirrus, ORIKAMI's video app for Android TV (not released yet), reopened where you stopped. |
 | 🎨 **Themes** | Eight themes, each with its own night colors. |

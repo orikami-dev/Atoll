@@ -8,10 +8,10 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 
 /**
- * La pastille du haut de l'écran : icône du temps, température, état du ciel.
+ * La pastille au milieu du haut de l'écran : icône du temps, température, état du ciel.
  * Sélectionnée, elle se remplit de la couleur d'accent ; OK ouvre le détail.
  */
-class WeatherPill(ctx: Context) : LinearLayout(ctx) {
+class WeatherPill(ctx: Context) : LinearLayout(ctx), WeatherSpot {
 
     private val radius = Ui.dpf(ctx, HEIGHT_DP / 2f)
     private val normalBg = Ui.shape(Ui.alpha(Ui.CARD, 0xFA), radius, Ui.dp(ctx, 1f), Ui.SEPARATOR)
@@ -39,7 +39,7 @@ class WeatherPill(ctx: Context) : LinearLayout(ctx) {
         showMessage(ctx.getString(R.string.weather))
     }
 
-    fun showWeather(now: WeatherNow) {
+    override fun showWeather(now: WeatherNow) {
         icon.setImageResource(WeatherCodes.icon(now.code, now.isDay))
         temp.text = WeatherText.degrees(now.temp)
         temp.visibility = View.VISIBLE
@@ -47,15 +47,14 @@ class WeatherPill(ctx: Context) : LinearLayout(ctx) {
         contentDescription = "${temp.text}, ${sky.text}"
     }
 
-    /** Pas de température à montrer : ville à choisir, chargement en cours ou météo indisponible. */
-    fun showMessage(message: CharSequence) {
+    override fun showMessage(message: CharSequence) {
         icon.setImageResource(R.drawable.ic_wx_partly_day)
         temp.visibility = View.GONE
         sky.text = message
         contentDescription = message
     }
 
-    fun setLit(on: Boolean, animate: Boolean) {
+    override fun setLit(on: Boolean, animate: Boolean) {
         lit = on
         background = if (on) focusedBg else normalBg
         val main = if (on) Ui.onAccent else Ui.LABEL

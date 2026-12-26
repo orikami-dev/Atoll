@@ -76,7 +76,7 @@
     <string name="wx_thunder">Orage</string>
     <string name="wx_thunder_hail">Orage et grêle</string>
     <string name="opt_weather_center">Place de la météo : au milieu</string>
-    <string name="opt_weather_clock">Place de la météo : près de l\'heure</string>
+    <string name="opt_weather_clock">Place de la météo : dans l\'horloge</string>
     <string name="mp_play">Lecture</string>
     <string name="mp_pause">Pause</string>
     <string name="mp_next">Titre suivant</string>

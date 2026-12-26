@@ -2,7 +2,6 @@ package dev.orikami.atoll
 
 import android.content.Context
 import android.graphics.Rect
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
@@ -13,7 +12,6 @@ import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import android.widget.TextClock
 import android.widget.TextView
 import java.util.Calendar
 import kotlin.math.floor
@@ -29,7 +27,7 @@ import kotlin.math.roundToInt
 class HomeView(
     ctx: Context,
     private val host: Host,
-    /** Pastille météo au milieu du haut de l'écran, ou sinon à côté de l'heure. */
+    /** Pastille météo au milieu du haut de l'écran, ou sinon dans l'horloge. */
     private val weatherCentered: Boolean = false,
 ) : FrameLayout(ctx) {
 
@@ -52,7 +50,8 @@ class HomeView(
 
     private val scroll = ScrollView(ctx)
     private val greeting = Ui.title(ctx, 32f, 800, 1f)
-    private val weatherPill = WeatherPill(ctx)
+    private val weatherView: View = if (weatherCentered) WeatherPill(ctx) else WeatherClock(ctx)
+    private val weatherSpot = weatherView as WeatherSpot
     private val customizeButton = RoundButton(ctx, R.drawable.ic_palette, R.string.customize)
     private val settingsButton = RoundButton(ctx, R.drawable.ic_settings, R.string.settings)
     private val player = MiniPlayer(ctx, host)
@@ -61,8 +60,8 @@ class HomeView(
     /** Le mini lecteur ou la reprise vidéo, jamais les deux ; null quand il n'y a rien à montrer. */
     private var mediaRow: MediaRow? = null
     private val headerItems: List<View> =
-        if (weatherCentered) listOf(weatherPill, customizeButton, settingsButton)
-        else listOf(customizeButton, settingsButton, weatherPill)
+        if (weatherCentered) listOf(weatherView, customizeButton, settingsButton)
+        else listOf(customizeButton, settingsButton, weatherView)
     private val favRow = row(start - cardPad, end - cardPad, 0, 0)
     private val favScroll = hScroll(favRow)
     private val favEmpty = Ui.text(ctx, 14f, 400, Ui.SECONDARY)
@@ -98,8 +97,8 @@ class HomeView(
         content.clipToPadding = false
         content.setPadding(0, dp(27f), 0, dp(36f))
 
-        content.addView(header(), LinearLayout.LayoutParams(MATCH_PARENT, dp(60f)).apply {
-            setMargins(start, 0, end, dp(4f))
+        content.addView(header(), LinearLayout.LayoutParams(MATCH_PARENT, dp(66f)).apply {
+            setMargins(start, 0, end, 0)
         })
 
         for (row in listOf(player, resume)) {
@@ -107,7 +106,7 @@ class HomeView(
             content.addView(row, LinearLayout.LayoutParams(MATCH_PARENT, dp(MediaRow.HEIGHT_DP)).apply {
                 setMargins(start, dp(8f), end, dp(6f))
             })
-            for (item in row.items) item.nextFocusUpId = weatherPill.id
+            for (item in row.items) item.nextFocusUpId = weatherView.id
         }
 
         content.addView(title(R.string.favorites), titleParams(dp(12f)))
@@ -118,7 +117,7 @@ class HomeView(
             setMargins(start, dp(12f), end, dp(16f))
         })
 
-        content.addView(srcTitle, titleParams(dp(8f)))
+        content.addView(srcTitle, titleParams(dp(14f)))
         content.addView(srcScroll, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
 
         content.addView(appsTitle, titleParams(dp(12f)))
@@ -161,50 +160,23 @@ class HomeView(
         box.clipChildren = false
         box.addView(greeting, LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.START or Gravity.CENTER_VERTICAL))
 
-        val time = LinearLayout(context)
-        time.orientation = LinearLayout.VERTICAL
-        time.gravity = Gravity.END
-        val clock = TextClock(context).apply {
-            format24Hour = "HH:mm"
-            format12Hour = "h:mm"
-            setTextColor(Ui.LABEL)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 30f)
-            typeface = Ui.font(context, 700)
-            fontFeatureSettings = "tnum"
-            includeFontPadding = false
-            maxLines = 1
-        }
-        val date = TextClock(context).apply {
-            format24Hour = "EEEE d MMMM"
-            format12Hour = "EEEE d MMMM"
-            setTextColor(Ui.SECONDARY)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-            typeface = Ui.font(context, 500)
-            includeFontPadding = false
-            maxLines = 1
-        }
-        // Largeurs WRAP_CONTENT explicites : par défaut la colonne donnerait à l'heure la largeur
-        // de la date, ce qui coupait son dernier chiffre.
-        time.addView(clock, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
-        time.addView(date, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = dp(4f) })
-
         val right = LinearLayout(context)
         right.orientation = LinearLayout.HORIZONTAL
         right.gravity = Gravity.CENTER_VERTICAL
         right.clipChildren = false
         val button = dp(RoundButton.SIZE_DP)
-        val pillHeight = dp(WeatherPill.HEIGHT_DP)
         right.addView(customizeButton, LinearLayout.LayoutParams(button, button).apply { marginEnd = dp(10f) })
-        right.addView(settingsButton, LinearLayout.LayoutParams(button, button).apply { marginEnd = dp(if (weatherCentered) 22f else 12f) })
         if (weatherCentered) {
-            box.addView(weatherPill, LayoutParams(WRAP_CONTENT, pillHeight, Gravity.CENTER))
+            right.addView(settingsButton, LinearLayout.LayoutParams(button, button).apply { marginEnd = dp(22f) })
+            box.addView(weatherView, LayoutParams(WRAP_CONTENT, dp(WeatherPill.HEIGHT_DP), Gravity.CENTER))
+            right.addView(plainClock(), LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         } else {
-            right.addView(weatherPill, LinearLayout.LayoutParams(WRAP_CONTENT, pillHeight).apply { marginEnd = dp(22f) })
+            right.addView(settingsButton, LinearLayout.LayoutParams(button, button).apply { marginEnd = dp(14f) })
+            right.addView(weatherView, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginEnd = -dp(WeatherClock.PAD_DP) })
         }
-        right.addView(time, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         box.addView(right, LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.END or Gravity.CENTER_VERTICAL))
 
-        weatherPill.setOnClickListener { host.openWeather() }
+        weatherView.setOnClickListener { host.openWeather() }
         customizeButton.setOnClickListener { host.openCustomize() }
         settingsButton.setOnClickListener { host.openSettings() }
         // Dans la barre du haut, gauche et droite passent d'un élément au voisin et s'arrêtent aux bouts.
@@ -214,6 +186,17 @@ class HomeView(
             item.nextFocusRightId = headerItems[minOf(index + 1, headerItems.size - 1)].id
         }
         return box
+    }
+
+    /** L'heure et la date seules, quand la météo est au milieu. */
+    private fun plainClock() = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.END
+        val time = WeatherClock.clock(context, "HH:mm", "h:mm", 30f, 700)
+        time.fontFeatureSettings = "tnum"
+        addView(time, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        val date = WeatherClock.clock(context, "EEEE d MMMM", "EEEE d MMMM", 13f, 500)
+        addView(date, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = dp(3f) })
     }
 
     private fun title(res: Int): TextView = Ui.title(context, 18f, 800, 0.3f).apply { setText(res) }
@@ -333,7 +316,7 @@ class HomeView(
     }
 
     /** Ce qui se trouve au-dessus de la première rangée : la rangée média si elle est là, sinon la météo. */
-    private fun topTarget(): View = mediaRow?.entry ?: weatherPill
+    private fun topTarget(): View = mediaRow?.entry ?: weatherView
 
     private fun linkTop() {
         val above = topTarget().id
@@ -363,7 +346,7 @@ class HomeView(
 
     /** Affiche le temps qu'il fait, ou à défaut un message court (ville à choisir, météo indisponible). */
     fun setWeather(now: WeatherNow?, message: CharSequence) {
-        if (now != null) weatherPill.showWeather(now) else weatherPill.showMessage(message)
+        if (now != null) weatherSpot.showWeather(now) else weatherSpot.showMessage(message)
     }
 
     /** Montre ce que Breeze joue ([now]), ou à défaut la vidéo à reprendre ([video]), ou rien. */
@@ -404,7 +387,7 @@ class HomeView(
     // ---------------------------------------------------------------- navigation
 
     fun focusFirst() {
-        val first: View = favRow.getChildAt(0) ?: srcRow.getChildAt(0) ?: gridCards().firstOrNull() ?: weatherPill
+        val first: View = favRow.getChildAt(0) ?: srcRow.getChildAt(0) ?: gridCards().firstOrNull() ?: weatherView
         first.requestFocus()
     }
 
@@ -519,7 +502,7 @@ class HomeView(
         (favRow.getChildAt(favoriteIndex) as? AppCard)?.setLit(true, animate = false)
         (srcRow.getChildAt(sourceIndex) as? Pill)?.setLit(true, animate = false)
         (gridCards().getOrNull(gridIndex) as? AppCard)?.setLit(true, animate = false)
-        if (weather) weatherPill.setLit(true, animate = false)
+        if (weather) weatherSpot.setLit(true, animate = false)
         if (settings) settingsButton.setLit(true, animate = false)
     }
 

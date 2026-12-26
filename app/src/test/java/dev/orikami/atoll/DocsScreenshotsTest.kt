@@ -185,7 +185,7 @@ class DocsScreenshotsTest {
     @Test fun weather() {
         val view = home("atoll")
         val ctx = paparazzi.context
-        val menu = MenuDialog(ctx, "Paris", 400f)
+        val menu = MenuDialog(ctx, "Lagoon Bay", 400f)
         menu.view(WeatherPanel.build(ctx, sample))
         menu.item(ctx.getString(R.string.wx_refresh)) { }
         menu.item(ctx.getString(R.string.wx_change_city)) { }
