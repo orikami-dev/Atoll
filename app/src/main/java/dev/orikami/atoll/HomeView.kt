@@ -74,6 +74,9 @@ class HomeView(
     private val moveHint = Ui.text(ctx, 13f, 600, Ui.LABEL)
     private var lastContent: View? = null
 
+    /** La hauteur où la page va s'arrêter, connue avant que le défilement ne commence. */
+    private var pageGoal = 0
+
     init {
         // L'accueil est toujours affiché en paysage : la largeur est le grand côté de l'écran.
         val metrics = resources.displayMetrics
@@ -413,11 +416,15 @@ class HomeView(
     fun goTop() {
         focusFirst()
         scrollTop()
-        favScroll.post { favScroll.smoothScrollTo(0, 0) }
+        favScroll.post { if (favScroll.scrollX != 0) favScroll.smoothScrollTo(0, 0) }
     }
 
+    /** Déjà en haut, on ne demande rien : un défilement sans distance redessine tout l'écran pendant 250 ms. */
     private fun scrollTop() {
-        scroll.post { scroll.smoothScrollTo(0, 0) }
+        scroll.post {
+            if (scroll.scrollY != 0 || pageGoal != 0) scroll.smoothScrollTo(0, 0)
+            pageGoal = 0
+        }
     }
 
     private fun inHeader(view: View?) = view != null && headerItems.contains(view)
@@ -499,6 +506,7 @@ class HomeView(
                 top < highest -> top - highest
                 else -> 0
             }
+            pageGoal = scroll.scrollY + dy
             if (dy != 0) scroll.smoothScrollBy(0, dy)
         }
     }

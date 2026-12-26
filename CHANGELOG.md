@@ -2,9 +2,10 @@
 
 Studio: ORIKAMI.
 
-## 1.5.1
+## 1.5.2
 
 - First public version
+- Smoother moves between favorites, sources and the top bar
 - Resume: any app other than Cirrus is now turned away cleanly
 
 ## 1.5
