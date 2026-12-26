@@ -38,7 +38,7 @@ class MainActivity : Activity(), HomeView.Host {
     private var loaded = false
     private var loading = false
     private var reloadAgain = false
-    private var resumed = false
+    private val homeKey = HomeKey()
     private var sourcesSignature: String? = null
     private var movePkg: String? = null
     private var dialog: Dialog? = null
@@ -106,13 +106,14 @@ class MainActivity : Activity(), HomeView.Host {
     }
 
     override fun onStop() {
+        homeKey.onStop()
         breeze.stop()
         super.onStop()
     }
 
     override fun onResume() {
         super.onResume()
-        resumed = true
+        homeKey.onResume()
         home.updateGreeting()
         weather.refresh(force = false)
         renderWeather()
@@ -124,7 +125,6 @@ class MainActivity : Activity(), HomeView.Host {
     }
 
     override fun onPause() {
-        resumed = false
         unregisterReceiver(tickReceiver)
         super.onPause()
     }
@@ -132,8 +132,8 @@ class MainActivity : Activity(), HomeView.Host {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        // Touche Home pressée alors que l'accueil est déjà affiché : retour en haut.
-        if (resumed && intent.hasCategory(Intent.CATEGORY_HOME)) goHome()
+        // Touche Accueil pressée alors que l'accueil est déjà affiché : retour en haut.
+        if (homeKey.goesToTop() && intent.hasCategory(Intent.CATEGORY_HOME)) goHome()
     }
 
     @Deprecated("L'accueil ne se quitte pas : Retour ramène en haut de l'écran.")

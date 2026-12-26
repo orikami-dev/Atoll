@@ -20,8 +20,8 @@ android {
         applicationId = "dev.orikami.atoll"
         minSdk = 23
         targetSdk = 35
-        versionCode = 160
-        versionName = "1.6"
+        versionCode = 161
+        versionName = "1.6.1"
         resourceConfigurations += listOf("fr", "en")
     }
 
