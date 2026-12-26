@@ -30,8 +30,8 @@ class Pill(ctx: Context, primary: String, secondary: String?, iconRes: Int) : Te
             }
         }
         focusedText = full
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-        typeface = Ui.font(ctx, 600)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+        typeface = Ui.font(ctx, 700)
         includeFontPadding = false
         gravity = Gravity.CENTER_VERTICAL
         maxLines = 1

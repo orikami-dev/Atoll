@@ -51,7 +51,7 @@ class HomeView(
     private val gridCardH: Float
 
     private val scroll = ScrollView(ctx)
-    private val greeting = Ui.text(ctx, 34f, 700, Ui.LABEL)
+    private val greeting = Ui.title(ctx, 32f, 800, 1f)
     private val weatherPill = WeatherPill(ctx)
     private val customizeButton = RoundButton(ctx, R.drawable.ic_palette, R.string.customize)
     private val settingsButton = RoundButton(ctx, R.drawable.ic_settings, R.string.settings)
@@ -96,7 +96,7 @@ class HomeView(
         content.orientation = LinearLayout.VERTICAL
         content.clipChildren = false
         content.clipToPadding = false
-        content.setPadding(0, dp(20f), 0, dp(36f))
+        content.setPadding(0, dp(27f), 0, dp(36f))
 
         content.addView(header(), LinearLayout.LayoutParams(MATCH_PARENT, dp(60f)).apply {
             setMargins(start, 0, end, dp(4f))
@@ -216,7 +216,7 @@ class HomeView(
         return box
     }
 
-    private fun title(res: Int): TextView = Ui.text(context, 22f, 700, Ui.LABEL).apply { setText(res) }
+    private fun title(res: Int): TextView = Ui.title(context, 18f, 800, 0.3f).apply { setText(res) }
 
     private fun titleParams(top: Int) = LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
         setMargins(start, top, end, 0)

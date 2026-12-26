@@ -79,7 +79,7 @@ object WeatherPanel {
     private fun stat(ctx: Context, labelRes: Int, value: String) = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.CENTER_HORIZONTAL
-        val label = Ui.text(ctx, 12f, 500, Ui.SECONDARY)
+        val label = Ui.text(ctx, 13f, 500, Ui.SECONDARY)
         label.setText(labelRes)
         val number = Ui.text(ctx, 16f, 700, Ui.LABEL)
         number.text = value
@@ -94,7 +94,7 @@ object WeatherPanel {
         name.text = dayName(ctx, day.date)
         val temps = Ui.text(ctx, 14f, 700, Ui.LABEL)
         temps.text = WeatherText.degrees(day.min) + "  " + WeatherText.degrees(day.max)
-        val rain = Ui.text(ctx, 12f, 500, Ui.SECONDARY)
+        val rain = Ui.text(ctx, 13f, 500, Ui.SECONDARY)
         rain.text = ctx.getString(R.string.wx_rain_chance, WeatherText.percent(day.rain))
         addView(name, wrap())
         addView(icon(ctx, WeatherCodes.icon(day.code, true), 26f, Ui.LABEL).apply {

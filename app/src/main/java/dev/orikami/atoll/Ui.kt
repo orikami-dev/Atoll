@@ -72,6 +72,10 @@ object Ui {
         maxLines = 1
     }
 
+    /** Titre de la charte : plus il est grand, plus ses lettres se resserrent. [tight] est en points, comme dans la charte. */
+    fun title(ctx: Context, sp: Float, weight: Int, tight: Float): TextView =
+        text(ctx, sp, weight, LABEL).apply { letterSpacing = -tight / sp }
+
     /** Pas de surbrillance système : chaque élément dessine lui-même son état sélectionné. */
     fun plainFocus(view: android.view.View) {
         if (Build.VERSION.SDK_INT >= 26) view.defaultFocusHighlightEnabled = false

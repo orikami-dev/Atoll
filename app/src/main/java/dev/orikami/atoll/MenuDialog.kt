@@ -45,7 +45,7 @@ class MenuDialog(private val ctx: Context, title: CharSequence, private val widt
         column.orientation = LinearLayout.VERTICAL
         column.setPadding(pad, pad, pad, Ui.dp(ctx, 10f))
 
-        val heading = Ui.text(ctx, 20f, 700, Ui.LABEL)
+        val heading = Ui.title(ctx, 19f, 700, 0.2f)
         heading.text = title
         heading.maxLines = 2
         heading.setPadding(Ui.dp(ctx, 6f), Ui.dp(ctx, 2f), Ui.dp(ctx, 6f), Ui.dp(ctx, 14f))
@@ -81,8 +81,8 @@ class MenuDialog(private val ctx: Context, title: CharSequence, private val widt
         val radius = Ui.dpf(ctx, ROW_DP / 2f)
         val normal = Ui.shape(Ui.FILL, radius, Ui.dp(ctx, 1f), Ui.SEPARATOR)
         val focused = Ui.shape(Ui.FILL, radius, Ui.dp(ctx, 2f), Ui.accent)
-        v.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-        v.typeface = Ui.font(ctx, 600)
+        v.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+        v.typeface = Ui.font(ctx, 700)
         v.setTextColor(Ui.LABEL)
         v.setHintTextColor(Ui.SECONDARY)
         v.hint = hint
@@ -110,7 +110,7 @@ class MenuDialog(private val ctx: Context, title: CharSequence, private val widt
 
     /** Ligne sélectionnable. Avec [keepOpen], le menu reste ouvert après le clic. [sample] : échantillon de couleur à gauche. */
     fun item(label: CharSequence, keepOpen: Boolean = false, sample: Drawable? = null, action: (TextView) -> Unit): MenuDialog {
-        val v = Ui.text(ctx, 15f, 600, Ui.LABEL)
+        val v = Ui.text(ctx, 16f, 700, Ui.LABEL)
         if (sample != null) {
             sample.setBounds(0, 0, Ui.dp(ctx, 46f), Ui.dp(ctx, 26f))
             v.setCompoundDrawablesRelative(sample, null, null, null)

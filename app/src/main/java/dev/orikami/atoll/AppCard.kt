@@ -28,7 +28,7 @@ class AppCard(ctx: Context, val entry: AppEntry, cardWdp: Float, cardHdp: Float,
     private val cardH = Ui.dp(ctx, cardHdp)
     private val captionH = Ui.dp(ctx, if (big) 22f else 20f)
     private val frame = Frame(ctx)
-    private val caption = Ui.text(ctx, if (big) 14f else 12.5f, 600, Ui.LABEL)
+    private val caption = Ui.text(ctx, if (big) 15f else 13f, 700, Ui.LABEL)
     private val dim = ColorDrawable(Ui.alpha(Ui.BG, 0x33))
     private var lit = false
 
@@ -126,7 +126,7 @@ class AppCard(ctx: Context, val entry: AppEntry, cardWdp: Float, cardHdp: Float,
                     icon.setImageDrawable(entry.icon)
                     box.addView(icon, LinearLayout.LayoutParams(size, size).apply { marginEnd = Ui.dp(ctx, 10f) })
                 }
-                val label = Ui.text(ctx, if (big) 15f else 12.5f, 600, Ui.LABEL)
+                val label = Ui.text(ctx, if (big) 15f else 13f, 600, Ui.LABEL)
                 label.text = entry.label
                 label.maxLines = 2
                 label.ellipsize = TextUtils.TruncateAt.END
