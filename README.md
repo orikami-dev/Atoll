@@ -37,7 +37,7 @@ Atoll replaces the home screen of your TV with a single calm page: your favorite
 | ☀️ **Weather** | Temperature and sky right in the clock, or in the middle of the top bar; press OK for wind, humidity and the next three days. Find your city by name or postal code. |
 | 🎵 **Mini player** | When [Breeze](https://github.com/orikami-dev/breeze) is playing: cover, progress, previous, pause and next. |
 | ▶️ **Resume** | The last video left in [Cirrus](https://github.com/orikami-dev/cirrus), ORIKAMI's video app for Android TV, reopened where you stopped. |
-| 🎨 **Themes** | Eight themes, each with its own night colors. |
+| 🎨 **Themes** | Eight themes, each with its own night colors. The cards of Breeze and Cirrus take the theme you chose in each app. |
 | 🎮 **Made for the remote** | Everything works with the arrows and OK. In English and French. |
 
 <p align="center">
