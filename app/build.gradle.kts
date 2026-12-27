@@ -61,6 +61,10 @@ android {
         includeInApk = false
         includeInBundle = false
     }
+    // Les descriptions de Kotlin pour la réflexion (kotlin-reflect), que l'app n'utilise pas : 11 Ko de l'APK.
+    packaging {
+        resources.excludes += setOf("**/*.kotlin_builtins", "META-INF/*.version", "META-INF/*.kotlin_module", "kotlin-tooling-metadata.json")
+    }
 }
 
 dependencies {
